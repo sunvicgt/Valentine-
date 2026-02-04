@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>💖 Oyenike, My Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ff8fab, #ff4d6d, #590d22);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+.card {
+  position: relative;
+  top: 18%;
+  background: rgba(255,255,255,0.15);
+  padding: 40px;
+  border-radius: 25px;
+  display: inline-block;
+  box-shadow: 0 0 40px rgba(255,255,255,0.35);
+}
+h1 { font-size: 2.6em; }
+p { font-size: 1.2em; }
+.countdown {
+  font-size: 1.1em;
+  margin: 15px 0;
+  font-weight: bold;
+}
+button {
+  font-size: 18px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  margin: 15px;
+  cursor: pointer;
+  position: relative;
+}
+.yes {
+  background: white;
+  color: #ff4d6d;
+}
+.no {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+  position: absolute;
+}
+.footer {
+  margin-top: 25px;
+  font-size: 0.95em;
+  opacity: 0.85;
+}
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear forwards;
+}
+@keyframes fall {
+  from { transform: translateY(-10vh) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  animation: explode 1.5s infinite;
+}
+@keyframes explode {
+  0% { box-shadow: none; opacity: 1; }
+  100% {
+    box-shadow:
+      0 0 #fff,
+      20px 0 #ffccd5,
+      -20px 0 #fff,
+      0 20px #ffb3c6,
+      0 -20px #fff,
+      14px 14px #ffccd5,
+      -14px -14px #fff;
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- AFROBEATS LOVE SONG -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2023/05/30/audio_5a5a5f2f9c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1 id="title">💖 Oyenike 💖</h1>
+  <p id="message">
+    Every heartbeat of mine whispers your name.<br>
+    Valentine’s Day is almost here…
+  </p>
+
+  <div class="countdown" id="countdown">
+    Loading countdown… ⏳
+  </div>
+
+  <h2 id="question">Will you be my Valentine? 💕</h2>
+
+  <button class="yes" onclick="yesClicked()">Yes 💘</button>
+  <button class="no" id="noBtn">No 🙈</button>
+
+  <div class="footer">
+    — With love, <strong>Sunvic</strong> ❤️
+  </div>
+</div>
+
+<script>
+// COUNTDOWN TIMER
+const countdownEl = document.getElementById('countdown');
+const now = new Date();
+let year = now.getFullYear();
+let valentines = new Date(`February 14, ${year} 00:00:00`);
+if (now > valentines) valentines = new Date(`February 14, ${year + 1} 00:00:00`);
+
+setInterval(() => {
+  const diff = valentines - new Date();
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+  countdownEl.innerHTML =
+    `⏳ ${d} days ${h} hrs ${m} mins ${s} secs to Valentine’s Day 💖`;
+}, 1000);
+
+// YES CLICKED
+function yesClicked() {
+  document.getElementById('title').innerHTML = '💍 SHE SAID YES 💍';
+  document.getElementById('message').innerHTML =
+    'My heart is officially yours forever ❤️<br>This is the beginning of us.';
+  document.getElementById('question').innerHTML = 'Happy Valentine’s Day 💖';
+  countdownEl.innerHTML = 'Forever starts now 💞';
+
+  // Fireworks
+  for (let i = 0; i < 35; i++) {
+    let fw = document.createElement('div');
+    fw.className = 'firework';
+    fw.style.left = Math.random() * 100 + 'vw';
+    fw.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1500);
+  }
+
+  // Confetti
+  for (let i = 0; i < 120; i++) {
+    let conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.style.left = Math.random() * 100 + 'vw';
+    conf.style.background =
+      ['#fff','#ffccd5','#ff8fab','#ffd166'][Math.floor(Math.random()*4)];
+    conf.style.animationDuration = (2 + Math.random() * 2) + 's';
+    document.body.appendChild(conf);
+    setTimeout(() => conf.remove(), 4000);
+  }
+}
+
+// RUNAWAY NO BUTTON 😏
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseover', () => {
+  noBtn.style.left = Math.random() * 300 - 150 + 'px';
+  noBtn.style.top = Math.random() * 200 - 100 + 'px';
+});
+
+// FLOATING HEARTS
+setInterval(() => {
+  let heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 350);
+</script>
+
+</body>
+</html>
